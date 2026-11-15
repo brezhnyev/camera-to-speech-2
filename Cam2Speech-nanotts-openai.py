@@ -35,6 +35,18 @@ LANGUAGE_CONFIG = {
         "battery": "Verbleibende Akkuladung: {percent:.0f} Prozent",
         "text": "Erkannter Text"
     },
+    "RU": {
+        "tesseract": "rus",
+        "rhvoice": "anna",
+        "battery": "Батарея: {percent:.0f} процентов",
+        "text": "Распознанный текст"
+    },
+    "UA": {
+        "tesseract": "ukr",
+        "rhvoice": "natalia",
+        "battery": "Батарея: {percent:.0f} відсотків",
+        "text": "Розпізнаний текст"
+    },
 }
 SYSTEM_LANGUAGE = "EN"
 SOUND_DIR = "sounds/" + SYSTEM_LANGUAGE
@@ -180,12 +192,22 @@ def read_text_file_aloud(text=None):
 
 def speak_text_now(text):
     try:
-        subprocess.run(
-            [NANOTTS, "-v", LANGUAGE_CONFIG[SYSTEM_LANGUAGE]["nanotts"], "--play"],
-            input=text,
-            text=True,
-            check=True,
-        )
+        lang_config = LANGUAGE_CONFIG[SYSTEM_LANGUAGE]
+        if "rhvoice" in lang_config:
+            subprocess.run(
+                f'RHVoice-test -p {lang_config["rhvoice"]} -o - | aplay',
+                input=text,
+                text=True,
+                shell=True,
+                check=True,
+            )
+        else:
+            subprocess.run(
+                [NANOTTS, "-v", lang_config["nanotts"], "--play"],
+                input=text,
+                text=True,
+                check=True,
+            )
     except subprocess.CalledProcessError as error:
         if error.returncode != -signal.SIGTERM:
             raise
@@ -203,6 +225,8 @@ def speak_language_menu(menu):
     text = {
         LanguageMenu.ENGLISH: "ENGLISH",
         LanguageMenu.GERMAN: "GERMAN",
+        LanguageMenu.RUSSIAN: "RUSSIAN",
+        LanguageMenu.UKRAINIAN: "UKRAINIAN",
         LanguageMenu.LEAVE: "LEAVE",
     }[menu]
     subprocess.run(["aplay", SOUND_DIR + "/" + text + ".wav"])
@@ -735,6 +759,8 @@ def set_system_language(language):
 class LanguageMenu(Enum):
     ENGLISH = "EN"
     GERMAN = "DE"
+    RUSSIAN = "RU"
+    UKRAINIAN = "UA"
     LEAVE = "LEAVE"
 
 def change_language_loop():
