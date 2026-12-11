@@ -48,7 +48,7 @@ LANGUAGE_CONFIG = {
         "text": "Розпізнаний текст"
     },
 }
-SYSTEM_LANGUAGE = "EN"
+SYSTEM_LANGUAGE = "RU"
 SOUND_DIR = "sounds/" + SYSTEM_LANGUAGE
 
 
@@ -132,7 +132,9 @@ CLAHE_TILE_SIZE = (8, 8)
 
 cam = None
 
-LOCAL_PROCESSING = True
+LOCAL_PROCESSING = False
+BATTERY_CHECK_INTERVAL_SECONDS = 10 * 60
+LOW_BATTERY_THRESHOLD_PERCENT = 2
 
 # ----------------------------------------------------------
 # Hardware
@@ -195,7 +197,7 @@ def speak_text_now(text):
         lang_config = LANGUAGE_CONFIG[SYSTEM_LANGUAGE]
         if "rhvoice" in lang_config:
             subprocess.run(
-                f'RHVoice-test -p {lang_config["rhvoice"]} -o - | aplay',
+                f'RHVoice-test -p {lang_config["rhvoice"]} -v 200 -o - | aplay',
                 input=text,
                 text=True,
                 shell=True,
@@ -203,7 +205,7 @@ def speak_text_now(text):
             )
         else:
             subprocess.run(
-                [NANOTTS, "-v", lang_config["nanotts"], "--play"],
+                [NANOTTS, "-v", lang_config["nanotts"], "--volume", "1", "--play"],
                 input=text,
                 text=True,
                 check=True,
@@ -239,7 +241,6 @@ def speak_menu(menu):
         MainMenu.SETTINGS: "SETTINGS",
         MainMenu.LEAVE: "LEAVE",
         SettingsMenu.CHANGE_LANGUAGE: "CHANGE_LANGUAGE",
-        SettingsMenu.CHANGE_SOUND_LEVEL: "CHANGE_SOUND_LEVEL",
         SettingsMenu.TOGGLE_PROCESSING: "TOGGLE_PROCESSING",
         SettingsMenu.LEAVE: "LEAVE",
     }[menu]
@@ -678,16 +679,19 @@ def check_battery_status():
 
     soc = bus.read_word_data(0x36, 0x04)
     soc = ((soc & 0xFF) << 8) | (soc >> 8)
+    soc /= 256
 
     print("Voltage:", v * 1.25 / 1000 / 16, "V")
-    print("Battery:", soc / 256, "%")
+    print("Battery:", soc, "%")
 
-    read_text_file_aloud(LANGUAGE_CONFIG[SYSTEM_LANGUAGE]["battery"].format(percent=soc / 256) + "\n")
+    return soc
 
-
-def change_sound_level():
-    print("Change sound level")
-
+def monitor_battery_status():
+    while True:
+        soc = check_battery_status()
+        if soc < LOW_BATTERY_THRESHOLD_PERCENT:
+            read_text_file_aloud(LANGUAGE_CONFIG[SYSTEM_LANGUAGE]["battery"].format(percent=soc) + "\n")
+        time.sleep(BATTERY_CHECK_INTERVAL_SECONDS)
 
 def stop_reading():
 
@@ -802,9 +806,8 @@ def set_processing_mode():
 
 class SettingsMenu(Enum):
     CHANGE_LANGUAGE = 0
-    CHANGE_SOUND_LEVEL = 1
-    TOGGLE_PROCESSING = 2
-    LEAVE = 3
+    TOGGLE_PROCESSING = 1
+    LEAVE = 2
 
 def settings_loop():
     print("Settings loop")
@@ -817,9 +820,6 @@ def settings_loop():
         if event == True:
             if menu_option == SettingsMenu.CHANGE_LANGUAGE:
                 change_language_loop()
-
-            elif menu_option == SettingsMenu.CHANGE_SOUND_LEVEL:
-                change_sound_level()
 
             elif menu_option == SettingsMenu.TOGGLE_PROCESSING:
                 set_processing_mode()
@@ -862,6 +862,7 @@ class MainMenu(Enum):
 
 def main_loop():
     print("Main loop")
+    threading.Thread(target=monitor_battery_status, daemon=True).start()
     subprocess.run(["aplay", WAKEUP_WAV_PATH])
     subprocess.run(
         ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "0.75"],
@@ -902,7 +903,8 @@ def main_loop():
                 repeat_last_text()
 
             elif menu_option == MainMenu.BATTERY_STATUS:
-                check_battery_status()
+                soc = check_battery_status()
+                read_text_file_aloud(LANGUAGE_CONFIG[SYSTEM_LANGUAGE]["battery"].format(percent=soc) + "\n")
 
             elif menu_option == MainMenu.SETTINGS:
                 settings_loop()
