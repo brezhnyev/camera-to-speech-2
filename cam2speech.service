@@ -1,0 +1,15 @@
+[Unit]
+Description=Camera to Speech
+After=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/camera-to-speech-2
+Environment=HOME=/home/pi
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment="OPENAI_API_KEY=XXXXXXXXXXXXXx"
+ExecStartPre=/home/pi/camera-to-speech-2/wait-for-audio.sh
+ExecStart=/home/pi/camera-to-speech-2/.venv/bin/python /home/pi/camera-to-speech-2/Cam2Speech-nanotts-openai.py
+
+[Install]
+WantedBy=multi-user.target

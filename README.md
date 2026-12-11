@@ -160,6 +160,13 @@ echo "Alice thought she might as well go back, and see how the game was going on
 
 ![Internet page](./images/words-internet-page.png)
 
+<br>
+
+Project structure<br>
+![Project structure](./images/project-structure.png)
+
+<br>
+
 First version of the device:
 
 [Version 1](version-1.md)
