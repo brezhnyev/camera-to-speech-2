@@ -166,6 +166,9 @@ Project structure<br>
 ![Project structure](./images/project-structure.png)
 
 <br>
+Nanotts languages<br>
+![Nanotts-languages](./images/nanotts-languages.png)
+<br>
 
 First version of the device:
 
