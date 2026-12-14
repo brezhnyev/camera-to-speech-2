@@ -75,13 +75,17 @@ In the current implementation only English and German languages are available.
 <br>
 ---
 
-## Overall size (L x H x W): 80 x 35 x 18 mm, weight: 50 mg
+## Overall size (L x H x W): 80 x 35 x 18 mm, weight: 47 mg
 
-![](./images/20260916_150743.jpg)<br>
-![](./images/20260916_150756.jpg)<br>
-![](./images/20260916_150801.jpg)<br>
-![](./images/20260916_155100.jpg)<br>
-![](./images/20260916_155152.jpg)<br>
+The latest version allows changing accumulator when needed.
+
+![](./images/20261211_104448.jpg)<br>
+![](./images/20261211_104526.jpg)<br>
+![](./images/20261211_104532.jpg)<br>
+![](./images/20261211_104605.jpg)<br>
+![](./images/20261211_104748.jpg)<br>
+![](./images/20261211_104851.jpg)<br>
+![](./images/20261211_104936.jpg)<br>
 
 ## Hardware
 
@@ -170,6 +174,8 @@ Nanotts languages<br>
 ![Nanotts-languages](./images/nanotts-languages.png)
 <br>
 
-First version of the device:
+Previous versions of the device:
 
 [Version 1](version-1.md)
+<br>
+[Version 2](version-2.md)
