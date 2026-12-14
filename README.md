@@ -75,7 +75,7 @@ In the current implementation only English and German languages are available.
 <br>
 ---
 
-## Overall size (L x H x W): 80 x 35 x 18 mm, weight: 47 mg
+## Overall size (L x H x W): 80 x 35 x 18 mm, weight: 47 grams
 
 The latest version allows changing accumulator when needed.
 
@@ -104,9 +104,9 @@ The latest version allows changing accumulator when needed.
 
 ### Power
 
-* Waveshare UPS HAT C für Raspberry Pi Zero, I2C Batterieüberwachung, Li-po, 1000 mAh
-* roughly estimated duration 4-8 hours (depending on the load)
-* https://www.ebay.de/itm/127800499172
+* Waveshare UPS HAT C für Raspberry Pi Zero, I2C Batterieüberwachung, replacable Akku-King Akku kompatibel mit Olympus Li-40B, Li-42B - Li-Ion 720mAh
+* roughly estimated duration 2-4 hours (depending on the load)
+* https://www.amazon.de/dp/B076C5SVMD?ref=ppx_yo2ov_dt_b_fed_asin_title
 
 ### Sensors
 
