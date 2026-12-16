@@ -20,3 +20,5 @@ Intensive use of algos (tesseract) may reduce the time significantly (expedted ~
 ![](./images/20260804_110623.jpg)
 ![](./images/20260804_110631.jpg)
 ![](./images/20260804_110717.jpg)
+![](./images/20260806_105632.jpg)
+![](./images/20260806_111624.jpg)
