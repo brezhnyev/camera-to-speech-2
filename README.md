@@ -34,9 +34,9 @@ Reference commercial product:
 | **Risk of manufacturer removing/changing features** | 🟢 **Very low** | 🔴 Proprietary system | 🔴 Proprietary apps/cloud services | 🔴 Proprietary ecosystem |
 | **Open Source / maintainability** | 🟢 **Yes** – Open Source / GPL; software can be maintained, modified and individual components replaced | 🔴 **No** | 🔴 **No** | 🔴 **No** |
 | **Privacy / sensitive documents** | 🟢 **Offline processing available** - in online mode however the images are uploaded to OpenAI servers for processing. | 🟢 Offline processing available | 🟡/🔴 Cloud functions involved | 🔴 Cloud/Meta ecosystem |
-| **Product maturity** | 🔴 **Prototype** | 🟢 **Commercial assistive device** | 🟢 **Established apps** | 🟢 **Commercial product** |
+| **Product maturity** | 🟡 **Working Prototype** | 🟢 **Commercial assistive device** | 🟢 **Established apps** | 🟢 **Commercial product** |
 | **Designed specifically for blind users** | 🟢 **Yes** | 🟢 **Yes** | 🟢 **Yes** | 🔴 Originally a general-purpose smart/media glasses product |
-| **Operating time** | 🟢 **~4–8 hours**, depending on usage intensity | 🟡 1.5-2 hours if intensively used | 🟢 Limited mainly by smartphone battery | 🟡 Depends on usage |
+| **Operating time** | 🟢 **~3–6 hours**, depending on usage intensity | 🟡 1.5-2 hours if intensively used | 🟢 Limited mainly by smartphone battery | 🟡 Depends on usage |
 
 ## Live examples:
 
@@ -110,8 +110,8 @@ The latest version allows changing accumulator when needed.
 
 ### Power
 
-* Waveshare UPS HAT C für Raspberry Pi Zero, I2C Batterieüberwachung, replacable Akku-King Akku kompatibel mit Olympus Li-40B, Li-42B - Li-Ion 720mAh
-* roughly estimated duration 2-4 hours (depending on the load)
+* Replacable Akku-King Akku kompatibel mit Olympus Li-40B, Li-42B - Li-Ion 720mAh
+* roughly estimated duration 3-6 hours (depending on the load)
 * https://www.amazon.de/dp/B076C5SVMD?ref=ppx_yo2ov_dt_b_fed_asin_title
 
 ### Sensors
