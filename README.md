@@ -79,19 +79,19 @@ In the current implementation only English and German languages are available.
 
 The latest version allows changing accumulator when needed.
 
-<img src="./images/20261211_104448.jpg" width="600"><br>
-<img src="./images/20261211_104526.jpg" width="600"><br>
-<img src="./images/20261211_104532.jpg" width="600"><br>
-<img src="./images/20261211_104605.jpg" width="600"><br>
-<img src="./images/20261211_104748.jpg" width="600"><br>
-<img src="./images/20261211_104851.jpg" width="600"><br>
-<img src="./images/20261211_104936.jpg" width="600"><br>
-<img src="./images/20261128_223315.jpg" width="600"><br>
-<img src="./images/20261128_223406.jpg" width="600"><br>
-<img src="./images/20261130_111731.jpg" width="600"><br>
-<img src="./images/20261201_141956.jpg" width="600"><br>
-<img src="./images/20261201_142809.jpg" width="600"><br>
-<img src="./images/20261201_143840.jpg" width="600"><br>
+<img src="./images/20261211_104448.jpg" width="800"><br>
+<img src="./images/20261211_104526.jpg" width="800"><br>
+<img src="./images/20261211_104532.jpg" width="800"><br>
+<img src="./images/20261211_104605.jpg" width="800"><br>
+<img src="./images/20261211_104748.jpg" width="800"><br>
+<img src="./images/20261211_104851.jpg" width="800"><br>
+<img src="./images/20261211_104936.jpg" width="800"><br>
+<img src="./images/20261128_223315.jpg" width="800"><br>
+<img src="./images/20261128_223406.jpg" width="800"><br>
+<img src="./images/20261130_111731.jpg" width="800"><br>
+<img src="./images/20261201_141956.jpg" width="800"><br>
+<img src="./images/20261201_142809.jpg" width="800"><br>
+<img src="./images/20261201_143840.jpg" width="800"><br>
 
 ## Hardware
 
